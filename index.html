@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blinkit Clone</title>
+    <link rel="stylesheet" href="inde.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="nav-left">
+        <div class="logo">
+            <span class="yellow-text">blink</span><span class="green-text"style="color:green;">it</span>
+        </div>
+        <div class="location-picker">
+            <div class="delivery-time">Delivery in 8 minutes</div>
+            <div class="address">Varanasi, Uttar Pradesh, India <i class="ri-arrow-down-s-fill"></i></div>
+        </div>
+    </div>
+
+    <div class="nav-center">
+        <div class="search-container">
+            <i class="ri-search-line"></i>
+            <div class="search-input-wrapper">
+                <div class="scrolling-placeholder" id="placeholder-list">
+                    <span>Search "milk"</span>
+                    <span>Search "bread"</span>
+                    <span>Search "chips"</span>
+                    <span>Search "curd"</span>
+                    <span>Search "eggs"</span>
+                </div>
+                <input type="text" id="main-search">
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-right">
+        <div id="auth-section">
+            <div class="login-btn" onclick="openModal()">Login</div>
+        </div>
+        <div class="cart" id="cartBtn">🛒 Cart (<span id="cartCount">0</span>)</div>
+    </div>
+</header>
+
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal-card">
+        <button class="close-btn" onclick="closeModal()"><i class="ri-close-line"></i></button>
+        <div id="step-mobile">
+            <h2 style="margin-bottom:10px;">Login</h2>
+            <p style="color:#666; font-size:14px;">Enter your mobile number to proceed</p>
+            <div class="input-group">
+                <span>+91</span>
+                <input type="tel" id="mobileInput" placeholder="Enter mobile number" maxlength="10">
+            </div>
+            <button class="primary-btn" onclick="showOtpStep()">Continue</button>
+        </div>
+        <div id="step-otp" style="display: none;">
+            <h2>Verify OTP</h2>
+            <p style="margin-bottom:20px;">Sent to +91 <span id="display-num"></span></p>
+            <div class="otp-group">
+                <input type="text" maxlength="1" class="otp-input">
+                <input type="text" maxlength="1" class="otp-input">
+                <input type="text" maxlength="1" class="otp-input">
+                <input type="text" maxlength="1" class="otp-input">
+            </div>
+            <button class="primary-btn" onclick="handleLogin()">Verify & Proceed</button>
+        </div>
+    </div>
+</div>
+<!----SECTION------->
+  <!----BANNER SECTION---------->
+ <section class="banner-container">
+    <div class="banner-wrapper">
+        <img src="https://cdn.grofers.com/layout-engine/2022-05/Group-33704.jpg" alt="Blinkit Banner" class="banner-img">
+    </div>
+</section> 
+<!-----smallbox 3 boxes----->
+<div class="triple-container">
+    <div class="triple">
+        <div class="box">
+            <img src="image\box1.avif">
+        </div>
+        <div class="box">
+            <img src="image\box2.avif">
+        </div>
+        <div class="box">
+            <img src="image\box3.avif">
+        </div>
+    </div>
+</div>
+<!---------10box------>
+<div class="category-section">
+    <div class="category-grid">
+        <div class="cat-box"><img src="image\catbox1.avif" alt=""></div>
+		
+        <div class="cat-box"><img src="image\catbox20.avif" alt="2"></div>
+        <div class="cat-box"><img src="image\catbox2.avif" alt="3"></div>
+        <div class="cat-box"><img src="image\catbox3.avif" alt="4"></div>
+        <div class="cat-box"><img src="image\catbox4.avif" alt="5"></div>
+        <div class="cat-box"><img src="image\catbox5.avif" alt="6"></div>
+        <div class="cat-box"><img src="image\catbox6.avif" alt="7"></div>
+        <div class="cat-box"><img src="image\catbox7.avif" alt="8"></div>
+        <div class="cat-box"><img src="image\catbox8.avif"alt="9"></div>
+        <div class="cat-box"><img src="image\catbox9.avif" alt="10"></div>
+
+        <div class="cat-box"><img src="image\catbox10.avif" alt="11"></div>
+        <div class="cat-box"><img src="image\catbox11.avif" alt="12"></div>
+        <div class="cat-box"><img src="image\catbox12.avif" alt="13"></div>
+        <div class="cat-box"><img src="image\catbox13.avif" alt="14"></div>
+        <div class="cat-box"><img src="image\catbox14.avif" alt="15"></div>
+        <div class="cat-box"><img src="image\catbox15.avif" alt="16"></div>
+        <div class="cat-box"><img src="image\catbox16.avif" alt="17"></div>
+        <div class="cat-box"><img src="image\catbox17.avif" alt="18"></div>
+        <div class="cat-box"><img src="image\catbox18.avif" alt="19"></div>
+        <div class="cat-box"><img src="image\catbox19.avif" alt="20"></div>
+    </div>
+</div>
+<!-------6boxes section----->
+<!-- CART BUTTON -->
+
+<!-- PRODUCTS -->
+<h2 style="margin-top:8px;">Dairy, Bread & Eggs</h2>
+<section class="product-row">
+<!-- ===== ROW 1 (6 BOX) ===== -->
+<div class="product" data-name="Amul Gold Milk" data-price="35" data-img="image\amul.webp">
+<img src="image\amul.webp">
+<h4>Amul Gold Milk</h4>
+<p>500 ml</p>
+<div class="price">
+<span class="product-price">₹35</span>
+<button class="add-btn">ADD</button>
+<div class="qty-control" style="display:none">
+<button class="minus">−</button>
+<span class="qty">1</span>
+<button class="plus">+</button>
+</div>
+</div>
+</div>
+
+<div class="product" data-name="Amul Salt Butter" data-price="95" data-img="image\butt.png">
+<img src="image\butt.png">
+<h4>Amul Salt Butter</h4>
+<p>100 g</p>
+<div class="price">
+<span class="product-price">₹95</span>
+<button class="add-btn">ADD</button>
+<div class="qty-control" style="display:none">
+<button class="minus">−</button>
+<span class="qty">1</span>
+<button class="plus">+</button>
+</div>
+</div>
+</div>
+
+<div class="product" data-name="Amul Icecream" data-price="25" data-img="image\ice.jpg">
+<img src="image\ice.jpg">
+<h4>Amul Delicious Icecream</h4>
+<p>1 .Pcs</p>
+<div class="price">
+<span class="product-price">₹25</span>
+<button class="add-btn">ADD</button>
+<div class="qty-control" style="display:none">
+<button class="minus">−</button>
+<span class="qty">1</span>
+<button class="plus">+</button>
+</div>
+</div>
+</div>
+
+<div class="product" data-name="Amul Curd" data-price="80" data-img="image\curd.jpg">
+<img src="image\curd.jpg">
+<h4>Amul Masti Pouch Curd </h4>
+<p>250 g</p>
+<div class="price">
+<span class="product-price">₹80</span>
+<button class="add-btn">ADD</button>
+<div class="qty-control" style="display:none">
+<button class="minus">−</button>
+<span class="qty">1</span>
+<button class="plus">+</button>
+</div>
+</div>
+</div>
+
+<div class="product" data-name="Amul Malai Bread" data-price="50" data-img="image\bread.avif">
+<img src="image\bread.avif">
+<h4>Amul Morning Malai Bread</h4>
+<p>400 g</p>
+<div class="price">
+<span class="product-price">₹50</span>
+<button class="add-btn">ADD</button>
+<div class="qty-control" style="display:none">
+<button class="minus">−</button>
+<span class="qty">1</span>
+<button class="plus">+</button>
+</div>
+</div>
+</div>
+
+<div class="product" data-name="Amul Choclate" data-price="150" data-img="image\choc.webp">
+<img src="image\choc.webp">
+<h4>Amul Dark Choclate</h4>
+<p>250 g</p>
+<div class="price">
+<span class="product-price">₹150</span>
+<button class="add-btn">ADD</button>
+<div class="qty-control" style="display:none">
+<button class="minus">−</button>
+<span class="qty">1</span>
+<button class="plus">+</button>
+</div>
+</div>
+</div>
+</section>
+<h2>Snack & Munchies </h2>
+<!-- ===== ROW 2 (6 BOX) ===== -->
+<section class="product-row">
+<div class="product" data-name="Nongshim Hot & Spicy" data-price="125" data-img="image\big21.webp">
+<img src="image\big21.webp">
+<h4>Nongshim Hot & Spicy</h4>
+<p>80 g</p>
+<div class="price">
+<span class="product-price">₹125</span>
+<button class="add-btn">ADD</button>
+<div class="qty-control" style="display:none">
+<button class="minus">−</button>
+<span class="qty">1</span>
+<button class="plus">+</button>
+</div>
+</div>
+</div>
+
+<div class="product" data-name="Tasty Kachori" data-price="100" data-img="image\big22.webp">
+<img src="image\big22.webp">
+<h4>Tasty Kachori</h4>
+<p>120 g</p>
+<div class="price">
+<span class="product-price">₹100</span>
+<button class="add-btn">ADD</button>
+<div class="qty-control" style="display:none">
+<button class="minus">−</button>
+<span class="qty">1</span>
+<button class="plus">+</button>
+</div>
+</div>
+</div>
+
+<div class="product" data-name="Cruchy Murmura" data-price="150" data-img="image\big23.jpg">
+<img src="image\big23.jpg">
+<h4>Cruchy Murmura</h4>
+<p>500 9</p>
+<div class="price">
+<span class="product-price">₹150</span>
+<button class="add-btn">ADD</button>
+<div class="qty-control" style="display:none">
+<button class="minus">−</button>
+<span class="qty">1</span>
+<button class="plus">+</button>
+</div>
+</div>
+</div>
+
+<div class="product" data-name="Dry Crunchy Fruits" data-price="200" data-img="image\big24.jpg">
+<img src="image\big24.jpg">
+<h4>Dry Crunchy Fruits</h4>
+<p>500 g</p>
+<div class="price">
+<span class="product-price">₹200</span>
+<button class="add-btn">ADD</button>
+<div class="qty-control" style="display:none">
+<button class="minus">−</button>
+<span class="qty">1</span>
+<button class="plus">+</button>
+</div>
+</div>
+</div>
+
+<div class="product" data-name="Manchuriyan Mix" data-price="180" data-img="image\big25_.jpg">
+<img src="image\big25_.jpg">
+<h4>Manchuriyan Mix</h4>
+<p>500 g</p>
+<div class="price">
+<span class="product-price">₹180</span>
+<button class="add-btn">ADD</button>
+<div class="qty-control" style="display:none">
+<button class="minus">−</button>
+<span class="qty">1</span>
+<button class="plus">+</button>
+</div>
+</div>
+</div>
+
+<div class="product" data-name="Kurkure Spicy" data-price="50" data-img="image\big26.jpg">
+<img src="image\big26.jpg">
+<h4>Kurkure Spicy</h4>
+<p>150 g</p>
+<div class="price">
+<span class="product-price">₹50</span>
+<button class="add-btn">ADD</button>
+<div class="qty-control" style="display:none">
+<button class="minus">−</button>
+<span class="qty">1</span>
+<button class="plus">+</button>
+</div>
+</div>
+</div>
+</section>
+<h2>Cold Drinks & Juices</h2>
+<!-- ===== ROW 3 (6 BOX) ===== -->
+<section class="product-row">
+ <div class="product" data-name="Sprit Drinks" data-price="55" data-img="image\big31.jpg">
+<img src="image\big31.jpg">
+<h4>Sprit Drinks</h4>
+<p>300 ml</p>
+<div class="price">
+<span class="product-price">₹55</span>
+<button class="add-btn">ADD</button>
+<div class="qty-control" style="display:none">
+<button class="minus">−</button>
+<span class="qty">1</span>
+<button class="plus">+</button>
+</div>
+</div>
+</div>
+
+<div class="product" data-name="CocaCola Drinks" data-price="55" data-img="image\big32.jpg">
+<img src="image\big32.jpg">
+<h4>CocaCola Drinks </h4>
+<p>500 ml</p>
+<div class="price">
+<span class="product-price">₹55</span>
+<button class="add-btn">ADD</button>
+<div class="qty-control" style="display:none">
+<button class="minus">−</button>
+<span class="qty">1</span>
+<button class="plus">+</button>
+</div>
+</div>
+</div>
+
+<div class="product" data-name="Cane Pepsi" data-price="60" data-img="image\big33.jpg">
+<img src="image\big33.jpg">
+<h4>Cane Pepsi</h4>
+<p>250 ml</p>
+<div class="price">
+<span class="product-price">₹60</span>
+<button class="add-btn">ADD</button>
+<div class="qty-control" style="display:none">
+<button class="minus">−</button>
+<span class="qty">1</span>
+<button class="plus">+</button>
+</div>
+</div>
+</div>
+
+<div class="product" data-name="Cane Fanta ComboPack" data-price="150" data-img="image\big34.webp">
+<img src="image\big34.webp">
+<h4>Cane Fanta ComboPack</h4>
+<p>250 ml</p>
+<div class="price">
+<span class="product-price">₹150</span>
+<button class="add-btn">ADD</button>
+<div class="qty-control" style="display:none">
+<button class="minus">−</button>
+<span class="qty">1</span>
+<button class="plus">+</button>
+</div>
+</div>
+</div>
+
+<div class="product" data-name="Real Mix Juice" data-price="145" data-img="image\big35.avif">
+<img src="image\big35.avif">
+<h4>Real Mix Juice</h4>
+<p>500 ml</p>
+<div class="price">
+<span class="product-price">₹145</span>
+<button class="add-btn">ADD</button>
+<div class="qty-control" style="display:none">
+<button class="minus">−</button>
+<span class="qty">1</span>
+<button class="plus">+</button>
+</div>
+</div>
+</div>
+
+<div class="product" data-name="Mixed Jucie" data-price="150" data-img="image\big36.jpg">
+<img src="image\big36.jpg">
+<h4>Mixed Jucie</h4>
+<p>500 ml</p>
+<div class="price">
+<span class="product-price">₹150</span>
+<button class="add-btn">ADD</button>
+<div class="qty-control" style="display:none">
+<button class="minus">−</button>
+<span class="qty">1</span>
+<button class="plus">+</button>
+</div>
+</div>
+</div>
+
+</section>
+
+
+<!-- CART MODAL -->
+<div class="modal" id="cartModal">
+<div class="modal-box">
+<h3>🛒 Your Cart</h3>
+<div id="cartItems"></div>
+<div class="total-box"><span>Total</span><span>₹<span id="cartTotal">0</span></span></div>
+<button id="proceedBtn">Proceed</button>
+</div>
+</div>
+
+<!-- ADDRESS MODAL -->
+<div class="modal" id="addressModal">
+<div class="modal-box">
+<h3>📍 Delivery Address</h3>
+<input id="addr" placeholder="Full Address">
+<input id="landmark" placeholder="Landmark">
+<input id="city" placeholder="City">
+<input id="pin" placeholder="Pincode">
+<button id="payBtn">Proceed to Payment</button>
+</div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="modal" id="paymentModal">
+<div class="modal-box">
+<h3>💳 Payment</h3>
+<p>Payable Amount: <b>₹<span id="payAmount">0</span></b></p>
+<button id="okBtn">Pay Now</button>
+<div id="thankYou" style="display:none;">🎉 Thank You! Your Order is Placed</div>
+</div>
+</div>
+
+<!-- PDF BILL TEMPLATE -->
+<div id="billTemplate" style="display:none;">
+<h2 style="text-align:center;">🛒 Blinkit Invoice</h2>
+<p><b>Address:</b> <span id="billAddress"></span></p>
+<table border="1" cellpadding="6" cellspacing="0" width="100%">
+<thead>
+<tr>
+<th>Item</th>
+<th>Qty</th>
+<th>Rate</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody id="billItems"></tbody>
+<tfoot>
+<tr>
+<td colspan="3"><b>Sub Total</b></td>
+<td id="billSubTotal"></td>
+</tr>
+<tr>
+<td colspan="3"><b>GST 18%</b></td>
+<td id="billGST"></td>
+</tr>
+<tr>
+<td colspan="3"><b>Total</b></td>
+<td id="billTotal"></td>
+</tr>
+</tfoot>
+</table>
+</div>
+
+<!--------FOOTER------->
+<footer class="main-footer">
+    <div class="footer-container">
+        <div class="footer-col">
+            <h3>Useful Links</h3>
+            <ul>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Press</a></li>
+                <li><a href="#">Lead</a></li>
+                <li><a href="#">Value</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h3>Categories</h3>
+            <ul>
+                <li><a href="#">Vegetables & Fruits</a></li>
+                <li><a href="#">Dairy & Breakfast</a></li>
+                <li><a href="#">Munchies</a></li>
+                <li><a href="#">Cold Drinks & Juices</a></li>
+                <li><a href="#">Instant Food</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h3>Download App</h3>
+            <div class="app-links">
+                <img src="https://blinkit.com/8ed3026366050302b115.png" alt="App Store">
+                <img src="image\play1.png" alt="Play Store" width="200px"height="50px";>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h3>Follow Us</h3>
+            <div class="social-icons">
+                <a href="#"><i class="ri-facebook-fill"></i></a>
+                <a href="#"><i class="ri-twitter-fill"></i></a>
+                <a href="#"><i class="ri-instagram-line"></i></a>
+                <a href="#"><i class="ri-linkedin-fill"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© Blinkit Clone 2026. Made with ❤️ by RamAnuj</p>
+        <div class="payment-partners">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="Paypal">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="Visa">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard">
+        </div>
+    </div>
+</footer>
+<script src="inde.js"></script>
+</body>
+</html>
